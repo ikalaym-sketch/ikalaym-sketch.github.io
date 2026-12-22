@@ -1,0 +1,322 @@
+/* 遊戲館正規樣式：選單自然長高，遊玩採滿版場景與懸浮觸控。 */
+html.arcade-document {
+ color-scheme: light;
+ --ink: #20364d;
+ --muted: #617287;
+ --cream: #f7f9fb;
+ --line: #e1e7ee;
+ font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+ font-size: 16px;
+ font-synthesis: none;
+ color: var(--ink);
+ background: var(--cream);
+}
+html.arcade-document body { margin: 0; overflow: hidden; }
+:where(.arcade-menu, .arcade-game, .art-gallery, .character-dialog), :where(.arcade-menu, .arcade-game, .art-gallery, .character-dialog) * { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:where(.arcade-menu, .arcade-game, .art-gallery, .character-dialog) :is(button, input, select) { font: inherit; }
+:where(.arcade-menu, .arcade-game, .art-gallery, .character-dialog) :is(button, a) { -webkit-tap-highlight-color: transparent; }
+:where(.arcade-menu, .arcade-game, .art-gallery, .character-dialog) button { cursor: pointer; touch-action: manipulation; }
+:where(.arcade-menu, .arcade-game, .art-gallery, .character-dialog) button:disabled { cursor: default; opacity: .58; }
+:where(.arcade-menu, .arcade-game, .art-gallery, .character-dialog) :is(button, a, input, select):focus-visible { outline: 3px solid #527ed6; outline-offset: 3px; }
+:where(.arcade-menu, .art-gallery, .character-dialog) button { color: var(--ink); border: 1px solid var(--line); background: #fff; }
+:where(.arcade-menu, .art-gallery, .character-dialog) a { color: inherit; text-decoration: none; }
+:where(.arcade-menu, .art-gallery, .character-dialog) svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+:where(.arcade-menu, .art-gallery, .character-dialog) .section-eyebrow { margin: 0; color: var(--muted); font-size: 16px; font-weight: 700; line-height: 1.5; letter-spacing: .025em; }
+.arcade-menu .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* 選單與首頁共用品牌語意；入口只有文件主捲軸，不依手機型號分欄。 */
+.arcade-menu { container:arcade-page / inline-size; display:block; width:100%; max-width:100%; height:auto; min-height:100svh; background:#fffef9; }
+.arcade-menu :is(h1,h2,p,strong,button,a) { overflow-wrap:anywhere; }
+.arcade-menu .arcade-sidebar { position:sticky; top:0; z-index:30; display:grid; grid-template-columns:44px minmax(0,1fr) auto; align-items:center; gap:10px; min-height:68px; padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left)); border-bottom:1px solid var(--line); background:#fffef9; }
+.arcade-menu .reading-navigation { grid-column:1; grid-row:1; }
+.arcade-menu .school-brand { grid-column:2; grid-row:1; display:flex; align-items:center; gap:8px; min-width:0; padding:0; font-size:1.15rem; font-weight:850; line-height:1.4; white-space:normal; }
+.arcade-menu .school-brand small { display:none; }
+.arcade-menu .brand-mark { display:block; flex:none; width:44px; height:44px; transform:none; }
+.arcade-menu .brand-mark img { display:block; width:100%; height:100%; object-fit:contain; }
+.arcade-menu .reading-page-tools { grid-column:3; grid-row:1; }
+.arcade-menu .sidebar-links { display:grid; gap:8px; }
+.arcade-menu .sidebar-link { display:flex; align-items:center; gap:10px; width:100%; min-width:0; min-height:48px; padding:10px; border:0; border-radius:12px; background:transparent; font-size:1rem; font-weight:650; text-align:left; }
+.arcade-menu .sidebar-link.is-current { background:#edf2fc; color:#102b76; }
+.arcade-menu .arcade-main { display:grid; gap:20px; min-width:0; width:min(72rem,100%); margin:auto; padding:20px max(14px,env(safe-area-inset-right)) 28px max(14px,env(safe-area-inset-left)); }
+.arcade-menu .arcade-header { display:flex; align-items:start; justify-content:space-between; flex-wrap:wrap; gap:10px 20px; }
+.arcade-menu .arcade-header h1 { margin:4px 0 10px; font-size:1.7rem; line-height:1.4; font-weight:900; }
+.arcade-menu .heading-spark { color:#e8b937; }
+.arcade-menu .header-description { margin:0; color:var(--muted); font-size:1rem; line-height:1.6; }
+.arcade-menu .lobby-badge { display:block; max-width:100%; padding:10px 12px; border-radius:14px; background:#edf6ff; font-size:.85rem; line-height:1.5; }
+.arcade-menu .lobby-layout { display:flex; flex-direction:column; gap:20px; min-width:0; }
+.arcade-menu .character-stage { display:grid; grid-template-columns:5rem minmax(0,1fr); align-items:center; gap:12px; min-width:0; height:auto; padding:12px; overflow:visible; border:1px solid #d8d7fa; border-radius:20px; background:#f1f0ff; }
+.arcade-menu .stage-heading,.arcade-menu .stage-platform,.arcade-menu .stage-orbit { display:none; }
+.arcade-menu .character-stage-art { position:relative; min-width:0; width:5rem; height:6rem; }
+.arcade-menu #selectedCharacterCanvas { display:block; width:100%; height:100%; object-fit:contain; }
+.arcade-menu .character-stage-details { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:6px 12px; min-width:0; padding:0; }
+.arcade-menu .character-stage-details h2 { margin:0; font-size:1.2rem; line-height:1.4; }
+.arcade-menu .character-stage-details p { grid-column:1; margin:0; color:var(--muted); font-size:.85rem; line-height:1.5; }
+.arcade-menu .change-character { grid-column:2; grid-row:1 / 3; min-height:52px; padding:10px 12px; border:1px solid #bccce4; border-radius:12px; color:#102b76; background:#fff; font-size:1rem; font-weight:750; }
+.arcade-menu .game-library { display:grid; gap:16px; min-width:0; }
+.arcade-menu .library-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.arcade-menu .library-toolbar h2 { margin:0; font-size:1.25rem; line-height:1.4; }
+.arcade-menu .library-toolbar p { margin:6px 0 0; color:var(--muted); font-size:.9rem; line-height:1.5; }
+.arcade-menu .game-search { display:flex; align-items:center; gap:10px; flex:1 1 20rem; width:100%; min-width:0; min-height:52px; padding:10px 12px; border:1px solid #c8d6e5; border-radius:12px; background:#fff; }
+.arcade-menu .game-search input { width:100%; min-width:0; border:0; background:transparent; color:var(--ink); font-size:1rem; }
+.arcade-menu .game-filters { display:flex; flex-wrap:wrap; gap:8px; min-width:0; overflow:visible; }
+.arcade-menu .game-filters button { min-height:48px; padding:8px 14px; border:1px solid #c9d6e8; border-radius:12px; background:#fff; font-size:1rem; }
+.arcade-menu .game-filters button[aria-pressed=true] { border-color:#102b76; background:#102b76; color:#fff; }
+.arcade-menu .game-list-region { min-width:0; height:auto; overflow:visible; }
+html.reading-document .arcade-menu .game-cards { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; min-width:0; padding:0; }
+.arcade-menu .game-card { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); align-items:center; gap:12px; width:100%; min-width:0; height:auto; padding:10px; border:2px solid #dce7ed; border-radius:20px; background:#fff; text-align:left; }
+.arcade-menu .game-card:hover { border-color:#6b93cb; }
+.arcade-menu .game-cover { position:relative; width:100%; min-width:0; aspect-ratio:16 / 9; overflow:hidden; border-radius:12px; background:#edf3f8; }
+.arcade-menu .game-cover img { display:block; width:100%; height:100%; object-fit:contain; image-rendering:auto; }
+.arcade-menu .game-cover-note { display:grid; place-items:center; min-height:100%; padding:12px; font-size:.85rem; line-height:1.6; }
+.arcade-menu .game-subject { display:inline-block; position:absolute; bottom:6px; left:6px; max-width:calc(100% - 12px); padding:4px 8px; border-radius:8px; background:#fffffff2; color:#294466; font-size:.8rem; line-height:1.4; }
+.arcade-menu .game-card-body { display:flex; flex-direction:column; gap:7px; min-width:0; padding:2px; }
+.arcade-menu .game-card-body > strong { font-size:1.2rem; line-height:1.45; color:#14255d; }
+.arcade-menu .game-card-mode,.arcade-menu .game-card-note { margin:0; font-size:.9rem; line-height:1.6; color:var(--muted); }
+.arcade-menu .game-card-foot { display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:54px; margin-top:6px; padding:10px 12px; border-radius:12px; color:#fff; background:#102b76; font-size:1rem; font-weight:800; }
+.arcade-menu .empty-games { min-height:180px; padding:24px; border:1px dashed #bfcfe3; border-radius:18px; background:#fff; font-size:1rem; line-height:1.6; }
+.arcade-menu .arcade-footer { display:flex; flex-wrap:wrap; gap:10px 18px; font-size:.85rem; line-height:1.6; color:var(--muted); }
+@container arcade-page (max-width:24rem) {
+ .arcade-menu .game-card { grid-template-columns:minmax(0,1fr); }
+ .arcade-menu .character-stage-details { grid-template-columns:minmax(0,1fr); }
+ .arcade-menu .change-character { grid-column:1; grid-row:auto; justify-self:start; }
+}
+@container arcade-page (min-width:48rem) {
+ html.reading-document[data-reading-layout=wide] .arcade-menu .game-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ html.reading-document[data-reading-layout=wide] .arcade-menu .game-card { grid-template-columns:minmax(0,1fr); }
+}
+
+/* 選角與圖鑑沿用核定素材；dialog內容可捲，關閉鈕保持可達。 */
+.character-dialog { width: min(900px, calc(100vw - 40px)); max-height: calc(100svh - 24px); padding: 24px; overflow-y: auto; border: 1px solid #dee7f0; border-radius: 24px; background: #fbfcfe; color: #20364d; box-shadow: 0 24px 90px #20364d30; }
+.character-dialog::backdrop { background: #1d32445c; backdrop-filter: blur(6px); }
+.character-dialog > header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-bottom: 8px; background: #fbfcfe; }
+.character-dialog h2 { margin: 6px 0 0; font-size: 28px; line-height: 1.4; }
+.character-dialog .dialog-close { width: 42px; height: 42px; flex: 0 0 auto; padding: 0; border: 0; border-radius: 50%; background: #edf2f8; font-size: 30px; line-height: 1; }
+.character-dialog .dialog-description { margin: 8px 0 22px; color: #617287; font-size: 16px; line-height: 1.6; }
+.character-dialog .arcade-characters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.character-dialog .arcade-characters button { display: grid; grid-template-rows: 120px auto auto; place-items: center; align-content: start; gap: 8px; min-width: 0; padding: 12px 7px; border: 1px solid #e0e7f0; border-radius: 16px; background: #fff; }
+.character-dialog .arcade-characters button[aria-pressed="true"] { border-color: #8faed6; background: #edf4fd; box-shadow: 0 0 0 2px #b5cff242; }
+.character-dialog .arcade-characters strong { font-size: 17px; line-height: 1.5; }
+.character-dialog .arcade-characters button > span { color: #617287; font-size: 16px; line-height: 1.55; text-align: center; overflow-wrap: anywhere; }
+.character-dialog .cast-preview { display: block; width: 100%; height: 120px; object-fit: contain; image-rendering: auto; }
+/* 圖鑑也是閱讀頁；欄數由展示寬與字級決定，文件自然長高。 */
+.art-gallery { position:relative; display:grid; grid-template-rows:auto auto auto; gap:18px; width:100%; max-width:100%; height:auto; min-height:100svh; padding:20px; overflow:visible; color:#14255d; background:#fffef9; }
+.art-gallery > header { display:flex; flex-wrap:wrap; align-items:center; gap:12px; min-width:0; }
+.art-gallery > header button { min-height:48px; padding:10px 14px; border-radius:12px; font-size:1rem; }
+.art-gallery > header h2 { margin:4px 0; font-size:1.35rem; line-height:1.5; }
+.art-gallery > header > span { font-size:.9rem; line-height:1.5; white-space:normal; color:#617287; }
+.art-gallery nav { display:flex; flex-wrap:wrap; gap:8px; overflow:visible; }
+.art-gallery nav button { min-height:48px; padding:10px 14px; border-radius:12px; font-size:1rem; line-height:1.5; white-space:normal; }
+.art-gallery nav button[aria-pressed=true] { border-color:#668cc2; background:#e8f0fc; }
+.art-gallery #galleryBody { display:grid; justify-items:center; align-content:start; gap:14px; min-width:0; overflow:visible; }
+.art-gallery .accepted-note { width:min(960px,100%); margin:0; padding:16px; border-radius:16px; background:#eaf0f8; font-size:.9rem; line-height:1.6; }
+.art-gallery :is(canvas,img) { display:block; width:min(960px,100%); height:auto; border-radius:16px; image-rendering:auto; }
+
+/* 場景佔滿可視區，只有按鈕本身接收觸控；背景延伸及活動安全區由同一renderer負責。 */
+.arcade-game {
+ --ink: #243c55;
+ --cream: #f7f9fc;
+ --line: #dfe7f0;
+ --touch-size: 72px;
+ --touch-gap: 12px;
+ --stick-size: 128px;
+ --stick-inset: 8px;
+ --stick-cap: 48px;
+ --control-fill: rgb(14 34 49 / .16);
+ --control-stroke: rgb(229 242 255 / .30);
+ --control-ink: rgb(255 255 255 / .52);
+ --control-active-fill: rgb(14 34 49 / .25);
+ --control-active-stroke: rgb(229 242 255 / .52);
+ --control-active-ink: rgb(255 255 255 / .76);
+ --game-header: 48px;
+ --safe-top: env(safe-area-inset-top,0px);
+ --safe-left: env(safe-area-inset-left,0px);
+ --safe-right: env(safe-area-inset-right,0px);
+ --safe-bottom: env(safe-area-inset-bottom,0px);
+ position: relative;
+ display: block;
+ width: 100%;
+ height: 100svh;
+ height: 100dvh;
+ padding: 0;
+ overflow: hidden;
+ background: #152536;
+ color: #e5edf7;
+ font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+.arcade-game button { border: 1px solid #d6e1ed; border-radius: 12px; background: #f4f7fc; color: #27425e; font-weight: 700; }
+/* 頂列僅保留暫停、名稱與選單；分數和時間以實際CSS字級由canvas繪製。 */
+.arcade-game > header.game-toolbar { position:absolute; z-index:8; inset:0 0 auto; display:flex; align-items:center; gap:12px; min-height:calc(48px + var(--safe-top)); height:auto; padding:var(--safe-top) max(8px,var(--safe-right)) 0 max(8px,var(--safe-left)); pointer-events:none; }
+.arcade-game > header.game-toolbar > strong { min-width:0; max-width:35vw; overflow:visible; white-space:normal; overflow-wrap:anywhere; font-size:20px; line-height:1.35; color:#fff4bc; text-shadow:0 1px 2px #152536; }
+.arcade-game > header.game-toolbar :is(button,summary) { min-height:44px; min-width:48px; padding:6px 10px; font-size:20px; pointer-events:auto; }
+.arcade-game .game-tools { margin-left:auto; position:relative; pointer-events:auto; }
+/* 與遊戲按鍵共用透明度；直接子選擇器避免工具列通用規則覆蓋44px圓形。 */
+.arcade-game > header.game-toolbar > button,
+.arcade-game > header.game-toolbar .game-tools > summary { position:relative; display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; min-width:44px; min-height:44px; padding:0; border:2px solid var(--control-stroke); border-radius:50%; color:var(--control-ink); background:var(--control-fill); font-size:22px; line-height:1; box-shadow:none; touch-action:manipulation; }
+.arcade-game > header.game-toolbar .game-tools > summary { list-style:none; cursor:pointer; font-size:0; line-height:0; }
+.arcade-game > header.game-toolbar .game-tools > summary::before { content:""; position:absolute; left:50%; top:50%; width:20px; height:14px; transform:translate(-50%,-50%); background:linear-gradient(to bottom,currentColor 0 2px,transparent 2px 6px,currentColor 6px 8px,transparent 8px 12px,currentColor 12px 14px); }
+.arcade-game .game-tools > summary::-webkit-details-marker { display:none; }
+.arcade-game > header.game-toolbar > button:active,
+.arcade-game > header.game-toolbar .game-tools[open] > summary { background:var(--control-active-fill); border-color:var(--control-active-stroke); color:var(--control-active-ink); }
+.arcade-game .game-tool-options { position:absolute; top:calc(100% + 8px); right:0; display:flex; flex-direction:column; gap:12px; width:min(340px,calc(100vw - 24px)); max-height:calc(100svh - 72px - var(--safe-top) - var(--safe-bottom)); padding:18px; overflow-y:auto; border:1px solid #d8e2ed; border-radius:16px; background:#fbfcff; color:#27425e; box-shadow:0 8px 32px #14253655; font-size:20px; line-height:1.5; }
+.arcade-game .game-tool-options > button { width:100%; }
+.arcade-game .game-tool-options :is(.learning-game-info,.learning-status-line) { max-width:none; margin:0; color:#385673; font-size:18px; white-space:normal; }
+.arcade-game .game-tool-options .learning-game-info > #gameMode { font-size:18px; }
+.arcade-game .game-tool-options .learning-status-line { flex-wrap:wrap; }
+.arcade-game .game-tool-options .learning-status-line > span { white-space:normal; overflow:visible; }
+.arcade-game .game-tool-options #learningCurrentLearner { max-width:none; }
+.arcade-game .game-tool-options #learningRetry { font-size:18px; }
+.arcade-game > .arena { position:absolute; inset:0; min-width:0; min-height:0; display:block; overflow:hidden; border:0; border-radius:0; background:#152536; }
+.arcade-game .arena > canvas { position:absolute; inset:0; display:block; width:100%; height:100%; min-width:0; min-height:0; max-width:100%; max-height:100%; object-fit:fill; image-rendering:auto; }
+.arcade-game .mini-control-bar { display:contents; --left-height:var(--stick-size); --right-height:var(--touch-size); --right-width:var(--touch-size); --control-height:max(var(--left-height),var(--right-height)); }
+.arcade-game .mini-control-bar[data-move="button"] { --left-height:var(--touch-size); }
+.arcade-game .mini-control-bar[data-move="none"] { --left-height:0px; }
+.arcade-game .mini-control-bar[data-actions="0"] { --right-height:0px; --right-width:0px; }
+.arcade-game .mini-control-bar:is([data-actions="2"],[data-actions="3"],[data-actions="4"]) { --right-width:calc(var(--touch-size) * 2 + var(--touch-gap)); }
+.arcade-game .mini-control-bar:is([data-actions="3"],[data-actions="4"]) { --right-height:calc(var(--touch-size) * 2 + var(--touch-gap)); }
+/* 左右以整組有效觸控區的中心對齊，單A不再貼齊大搖桿的底邊。 */
+.arcade-game .touch-move, .arcade-game .touch-actions, .arcade-game .mini-control-bar > .dpad, .arcade-game .mini-control-bar > .action-pad { position:absolute; z-index:3; display:flex; align-items:center; gap:var(--touch-gap); width:max-content; margin:0; padding:0; overflow:visible; pointer-events:none; }
+.arcade-game .touch-move, .arcade-game .mini-control-bar > .dpad { left:calc(12px + var(--safe-left)); bottom:calc(12px + var(--safe-bottom) + (var(--control-height) - var(--left-height)) / 2); height:var(--left-height); }
+.arcade-game .touch-actions, .arcade-game .mini-control-bar > .action-pad { right:calc(12px + var(--safe-right)); bottom:calc(12px + var(--safe-bottom) + (var(--control-height) - var(--right-height)) / 2); height:var(--right-height); }
+.arcade-game .mini-control-bar[data-profile^="beach"] { --stick-size:var(--beach-pad-size,128px); }
+/* 兩肩鍵與各側主控制器中心對齊，共用同一水平線與透明度。 */
+.arcade-game .touch-shoulders { position:absolute; z-index:3; left:calc(12px + var(--safe-left) + (var(--stick-size) - 48px) / 2); right:calc(12px + var(--safe-right) + (max(var(--touch-size),var(--right-width)) - 48px) / 2); bottom:calc(24px + var(--control-height) + var(--safe-bottom)); height:44px; pointer-events:none; }
+.arcade-game .touch-shoulders .touch-buttons { width:100%; justify-content:space-between; }
+.arcade-game .touch-shoulders .touch-button { flex:0 0 48px; width:48px; height:44px; min-height:44px; border-radius:22px; }
+.arcade-game .touch-shoulders .touch-key { font-size:20px; }
+.arcade-game .touch-shoulders > summary { display:none; }
+.arcade-game .touch-shoulders:not([open]) .touch-buttons { display:none; }
+/* 極矮畫面的肩鍵可收合；開啟時仍以可觸控44px按鈕呈現。 */
+.arcade-game .mini-control-bar[data-shoulders="compact"] .touch-shoulders { top:calc(var(--beach-toolbar-bottom,48px) + 4px); bottom:auto; left:calc(24px + var(--stick-size) + var(--safe-left)); right:calc(24px + var(--touch-size) + var(--safe-right)); height:auto; max-height:max(44px,calc(var(--beach-control-height,100dvh) - 4px)); overflow-y:auto; overscroll-behavior:contain; border:1px solid var(--control-stroke); border-radius:22px; background:var(--control-fill); pointer-events:auto; }
+.arcade-game .mini-control-bar[data-shoulders="compact"] .touch-shoulders > summary { display:grid; place-items:center; min-height:44px; color:var(--control-ink); font-size:16px; font-weight:800; cursor:pointer; touch-action:manipulation; }
+.arcade-game .mini-control-bar[data-shoulders="compact"] .touch-shoulders .touch-buttons { justify-content:center; flex-wrap:wrap; gap:4px; padding:4px 0; }
+/* 長說明保留在title／ARIA和開始面板；遊玩中只顯示按鍵字母。 */
+.arcade-game .touch-instructions, .arcade-game .mini-control-bar > #controlHint, .arcade-game .mini-control-bar > [data-controls], .arcade-game .touch-control-label { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; pointer-events:none; }
+.arcade-game .touch-buttons { display:flex; flex-direction:row; align-items:center; gap:var(--touch-gap); width:max-content; pointer-events:none; }
+.arcade-game .touch-button { flex:0 0 var(--touch-size); display:grid; place-items:center; width:var(--touch-size); height:var(--touch-size); min-height:var(--touch-size); padding:0; border:2px solid var(--control-stroke); border-radius:50%; background:var(--control-fill); color:var(--control-ink); box-shadow:none; touch-action:none; user-select:none; -webkit-user-select:none; pointer-events:auto; }
+.arcade-game .touch-key { font-size:26px; line-height:1; font-weight:800; color:inherit; text-shadow:none; }
+.arcade-game .touch-buttons-grid { display:grid; grid-template-columns:repeat(2,var(--touch-size)); gap:var(--touch-gap); align-items:stretch; }
+.arcade-game .touch-buttons-grid .touch-button { width:var(--touch-size); }
+/* 外圈保留128px觸控區，視覺圓底112px、帽48px；輸入限位共讀相同變數。 */
+.arcade-game .touch-stick { position:relative; flex:0 0 auto; width:var(--stick-size); height:var(--stick-size); border:0; border-radius:50%; background:transparent; box-shadow:none; touch-action:none; user-select:none; -webkit-user-select:none; pointer-events:auto; }
+.arcade-game .touch-dpad { position:absolute; inset:var(--stick-inset); border:2px solid var(--control-stroke); border-radius:50%; background:var(--control-fill); pointer-events:none; }
+.arcade-game .touch-dpad::before, .arcade-game .touch-direction, .arcade-game .touch-diagonal { display:none; }
+.arcade-game .touch-knob { position:absolute; top:50%; left:50%; width:var(--stick-cap); height:var(--stick-cap); border:2px solid var(--control-stroke); border-radius:50%; background:var(--control-fill); transform:translate(calc(-50% + var(--stick-x,0px)),calc(-50% + var(--stick-y,0px))); pointer-events:none; }
+.arcade-game .touch-stick-status { display:none; }
+.arcade-game .touch-button.pressed { background:var(--control-active-fill); border-color:var(--control-active-stroke); color:var(--control-active-ink); }
+.arcade-game .touch-stick.pressed { background:transparent; box-shadow:none; }
+.arcade-game .touch-stick.pressed :is(.touch-dpad,.touch-knob) { background:var(--control-active-fill); border-color:var(--control-active-stroke); }
+.arcade-game .touch-button:disabled { opacity:1; background:rgb(14 34 49 / .12); border-color:rgb(229 242 255 / .24); color:rgb(255 255 255 / .44); cursor:default; }
+.arcade-game .touch-button:focus-visible, .arcade-game .touch-stick:focus-visible { outline:2px solid var(--control-active-ink); outline-offset:3px; }
+/* 選單／開始面板開啟時操作盤不顯示；inert由生命週期同步阻擋鍵盤與指標。 */
+.arcade-game[data-overlay="open"] .mini-control-bar, .arcade-game:has(.game-tools[open]) .mini-control-bar { visibility:hidden; }
+.arcade-game .mini-control-bar[inert] { pointer-events:none; }
+.arcade-game .mini-control-bar > .dpad button, .arcade-game .mini-control-bar > .action-pad button { min-width:54px; min-height:44px; padding:8px; font-size:21px; touch-action:none; pointer-events:auto; }
+.arcade-game .mini-control-bar > .dpad > div { display:flex; gap:5px; }
+@media (max-height:350px) and (orientation:landscape) {
+ .arcade-game { --touch-size:64px; --stick-size:112px; --stick-cap:44px; }
+ .arcade-game .mini-control-bar[data-profile^="beach"] { --stick-size:var(--beach-pad-size,112px); }
+ .arcade-game .touch-key { font-size:24px; }
+}
+
+/* READY、暫停與結果使用同一張可捲閱讀面板；設定沒有另一份平行狀態。 */
+.arcade-game .mini-overlay { position: absolute; z-index: 6; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); place-items: center; overflow: hidden; padding: calc(56px + var(--safe-top)) max(16px,var(--safe-right)) max(16px,var(--safe-bottom)) max(16px,var(--safe-left)); background: #0c1926bc; }
+.arcade-game .event-paper { min-width: 0; min-height: 0; width: min(740px, 100%); max-height: 100%; overflow-y: auto; padding: 24px; border: 1px solid #e0e7f0; border-radius: 22px; background: #fbfcff; color: #253e59; text-align: center; scrollbar-width: thin; box-shadow: 0 16px 50px #030d192e; }
+.arcade-game .event-paper > small { font-size: .85rem; font-weight: 700; line-height: 1.5; letter-spacing: .03em; color: #667e9a; }
+.arcade-game .event-paper h2 { margin: 8px 0 12px; font-size: 1.5rem; line-height: 1.35; }
+.arcade-game .event-paper > p { margin: 8px 0 18px; font-size: 1rem; line-height: 1.7; white-space: pre-line; }
+.arcade-game .event-paper > details { margin: 0 auto 16px; max-width: 620px; text-align: left; font-size: .9rem; line-height: 1.6; }
+.arcade-game .event-paper > details summary { cursor: pointer; min-height: 44px; padding: 10px 0; }
+.arcade-game .event-paper > details p { white-space: pre-line; }
+.arcade-game .event-paper > button { min-height: 3rem; height:auto; padding:12px 20px; border:0; border-radius:14px; background:#102b76; color:#fff; font-size:1.15rem; line-height:1.5; white-space:normal; }
+.arcade-game .quiz-mode-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 18px; }
+.arcade-game .quiz-mode-options button { min-width: 0; padding: 13px; border: 1px solid #dbe4ef; border-radius: 13px; background: #fff; color: #526d8d; text-align: left; }
+.arcade-game .quiz-mode-options strong { display: block; font-size: 1rem; line-height: 1.4; }
+.arcade-game .quiz-mode-options span { display: block; margin-top: 5px; font-size: .85rem; font-weight: 450; line-height: 1.55; }
+.arcade-game .quiz-mode-options button[aria-pressed="true"] { border-color: #8ba9d3; background: #eaf2fd; color: #305c91; box-shadow: 0 0 0 1px #8ba9d3; }
+.arcade-game .play-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; min-width: 0; margin: 0 0 20px; padding: 14px; border: 1px solid #dfe7f0; border-radius: 14px; background: #f2f6fb; text-align: left; }
+.arcade-game .play-settings legend { padding: 0 7px; color: #637b98; font-size: 16px; font-weight: 700; }
+.arcade-game .play-settings label { display: grid; gap: 7px; min-width: 0; color: #385673; font-size: 16px; font-weight: 650; }
+.arcade-game .play-settings select { width: 100%; min-width: 0; min-height: 44px; padding: 7px 10px; border: 1px solid #ccd9e8; border-radius: 10px; background: #fff; color: #294a70; font-size: 17px; }
+.arcade-game #settingsSummary { grid-column: 1 / -1; margin: 0; color: #5f7490; font-size: 16px; line-height: 1.5; }
+.arcade-game .mini-review { max-height: 220px; margin-top: 16px; overflow-y: auto; border-radius: 12px; text-align: left; }
+.arcade-game .mini-review p { margin: 0; padding: 13px; font-size: 17px; line-height: 1.7; }
+.arcade-game .mini-review p:nth-child(odd) { background: #eaf0f8; }
+
+/* 不計時DOM練習四向可讀；只用文件主捲軸，選項與確認沿自然流。 */
+html.arcade-document[data-arcade-surface=reading] body { overflow:auto; }
+html.reading-document.arcade-document[data-arcade-surface=reading] :is(.arcade-menu,.arcade-game,.art-gallery,.character-dialog) { visibility:visible; }
+html.arcade-document[data-arcade-surface=reading] body > .rotate { display:none; }
+.arcade-game.is-practice { height:auto; min-height:100dvh; overflow:visible; background:#fffef9; color:#14255d; }
+.arcade-game.is-practice > header.game-toolbar { position:sticky; height:auto; min-height:56px; padding:8px max(12px,var(--safe-right)) 8px max(12px,var(--safe-left)); background:#14255d; }
+.arcade-game.is-practice > header.game-toolbar > strong { max-width:none; flex:1; font-size:1.1rem; white-space:normal; overflow:visible; }
+.arcade-game.is-practice > .arena { height:auto; min-height:0; overflow:visible; padding:0; }
+.arcade-game.is-practice .mini-control-bar { display:none; }
+.arcade-game .quiz-practice { display:block; min-width:0; width:100%; height:auto; padding:20px max(14px,var(--safe-right)) 28px max(14px,var(--safe-left)); background:#fffef9; color:#14255d; }
+.arcade-game .practice-reader { display:grid; gap:16px; width:min(52rem,100%); min-width:0; margin:auto; height:auto; }
+.arcade-game .practice-meta { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:.9rem; line-height:1.5; }
+.arcade-game #practiceProgress { padding:8px 12px; border-radius:12px; background:#eaf0fb; font-weight:700; }
+.arcade-game .practice-content { min-width:0; height:auto; overflow:visible; }
+.arcade-game #practiceQuestion { margin:0 0 20px; font-size:1.4rem; font-weight:850; line-height:1.55; white-space:pre-line; overflow-wrap:anywhere; scroll-margin-top:4rem; }
+.arcade-game .practice-options { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.arcade-game .practice-options button { display:flex; align-items:center; gap:12px; width:100%; min-width:0; min-height:3.6rem; height:auto; padding:14px; border:2px solid #c4d9e9; border-radius:16px; background:#fff; color:#14255d; font-size:1.2rem; font-weight:700; line-height:1.5; text-align:left; overflow-wrap:anywhere; }
+.arcade-game .practice-options button[aria-pressed=true] { border-color:#447dc5; background:#e2f2ff; }
+.arcade-game .practice-options button[data-result=correct] { border-color:#78a58b; background:#e7f3ea; color:#326247; opacity:1; }
+.arcade-game .practice-options button[data-result=wrong] { border-color:#c194a5; background:#f8eaf0; color:#8c4e63; opacity:1; }
+.arcade-game .answer-number { display:grid; place-items:center; flex:none; width:2rem; min-height:2rem; border-radius:10px; background:#edf2f9; font-size:1rem; }
+.arcade-game .answer-label { min-width:0; overflow-wrap:anywhere; }
+.arcade-game .practice-feedback { font-size:1.1rem; line-height:1.65; white-space:pre-line; overflow-wrap:anywhere; }
+.arcade-game .practice-feedback:not(:empty) { margin-top:16px; padding:16px; border-radius:16px; background:#eef5f2; }
+.arcade-game .practice-bottom { display:flex; gap:12px; padding-bottom:max(12px,var(--safe-bottom)); }
+.arcade-game .practice-next { width:100%; min-height:3rem; height:auto; padding:12px 16px; border:0; border-radius:14px; color:#fff; background:#102b76; font-size:1.15rem; font-weight:800; line-height:1.5; white-space:normal; }
+.arcade-game .practice-character { display:none; }
+.arcade-game.is-practice .mini-overlay { position:fixed; z-index:6; overflow:auto; }
+.arcade-game.is-practice .event-paper { max-height:none; margin:auto; font-size:1rem; }
+.arcade-game.is-practice .event-paper h2 { font-size:1.4rem; }
+.arcade-game.is-practice .event-paper p { font-size:1rem; }
+@media (max-width:40rem) { .character-dialog .arcade-characters { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (prefers-reduced-motion: reduce) { .arcade-menu .game-card { transition: none; } .arcade-menu .game-card:hover { transform: none; } }
+html.arcade-document .rotate { display: none; }
+@media (orientation: portrait) {
+ html.arcade-document .rotate { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; background: #f7f9fc; color: #284362; text-align: center; }
+ html.arcade-document .rotate > span { font-size: 100px; line-height: 1; color: #8ca9cf; }
+ html.arcade-document .rotate h1 { font-size: 24px; line-height: 1.6; }
+ html.arcade-document .rotate p { font-size: 18px; color: #5e7590; }
+ /* 只有實際遊戲館需要橫向；共用視覺樣式的學園首頁仍可直向瀏覽。 */
+ html.arcade-document:not(.home-document) :is(.arcade-menu, .arcade-game, .art-gallery, .character-dialog) { visibility: hidden; }
+ /* 雙人首頁使用自己的轉向提示，固定遊戲覆蓋層也要退出直向畫面。 */
+ .room-mini { visibility: hidden; }
+}
+/* 雙人覆蓋層保留既有命名；不重新定義首頁、棋盤或房間表單樣式。 */
+.room-mini { position: fixed; inset: 0; z-index: 55; }
+.room-mini .event-paper select { max-width: 100%; margin: 8px; padding: 8px 11px; border: 1px solid #ccd9e8; border-radius: 10px; background: #fff; color: #294a70; font: inherit; }
+
+/* 結果卡自己的角色反應區，不插入活動場地或覆蓋遊戲HUD。 */
+.arcade-game .result-actors { display: flex; justify-content: center; align-items: flex-end; gap: 24px; margin: 8px auto 16px; }
+.arcade-game .result-actors[hidden] { display: none; }
+.arcade-game .result-actor { display: grid; justify-items: center; gap: 4px; width: min(140px, 44%); margin: 0; }
+.arcade-game .result-actor canvas { display: block; width: 96px; height: 128px; max-width: 100%; object-fit: contain; image-rendering: auto; }
+.arcade-game .result-actor figcaption { max-width: 100%; font-size: 14px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; color: #34536f; }
+
+/* 學習紀錄只佔既有標題列和開始前設定區，不疊在題目、角色或操作鈕上。 */
+.arcade-game .learning-game-info { margin-left:auto; min-width:0; max-width:290px; display:flex; flex-direction:column; gap:3px; color:#dceaff; }
+.arcade-game .learning-game-info > #gameMode { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:15px; line-height:1.4; }
+.arcade-game .learning-status-line { display:flex; gap:9px; min-width:0; color:#cbdcbf; font-size:13px; line-height:1.4; }
+.arcade-game .learning-status-line > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.arcade-game #learningCurrentLearner { max-width:100px; }
+.arcade-game #learningRetry { font-size:14px; padding:5px 9px; min-height:44px; }
+.arcade-game .learning-identity { margin:0 0 16px; padding:12px 15px; border:1px solid #dfe7f0; border-radius:14px; text-align:left; background:#f2f6fb; }
+.arcade-game .learning-identity legend { padding:0 7px; font-size:16px; font-weight:700; color:#4c6380; }
+.arcade-game .learning-identity label { display:flex; align-items:center; gap:12px; font-size:16px; color:#385673; }
+.arcade-game .learning-identity select { flex:1; min-width:0; min-height:44px; border:1px solid #ccd9e8; border-radius:10px; background:#fff; color:#294a70; padding:8px; font-size:17px; }
+.arcade-game .learning-identity p { margin:8px 0 0; color:#5f7490; font-size:14px; line-height:1.5; }
+@media(max-width:850px) { .arcade-game .learning-game-info { max-width:190px; } .arcade-game .learning-status-line { font-size:12px;gap:5px; } .arcade-game #learningCurrentLearner { max-width:64px; } .arcade-game #learningRetry { font-size:12px; padding:4px 6px; } }
+
+/* 尚未完成的保存跨越當局；選單也保留同一份狀態與重試入口。 */
+.learning-pending-notice { display:flex; align-items:center; flex-wrap:wrap; gap:12px; padding:12px 16px; border:1px solid #d6bb7d; border-radius:14px; background:#fff5dc; color:#6b552c; font-size:16px; line-height:1.5; }
+.learning-pending-notice button { min-height:44px; padding:8px 14px; border:1px solid #bca16b; border-radius:10px; background:#fffdf7; color:#5b4925; font-size:16px; font-weight:700; }
+
+/* 閱讀入口在任何方向都可見，動作場地仍由明確模式顯示旋轉。 */
+html.arcade-document .rotate button { min-height:52px; padding:12px 18px; border:0; border-radius:14px; color:#fff; background:#102b76; font:inherit; font-size:1rem; }
+
+html.arcade-document:is([data-reading-size="150"],[data-reading-size="200"]) .quiz-mode-options { grid-template-columns:minmax(0,1fr); }

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant" class="arcade-document" data-arcade-surface="reading">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#faf8f2">
+ <title>歡樂學園｜小遊戲樂園</title>
+ <link rel="stylesheet" href="styles/arcade.css">
+ <link rel="stylesheet" href="styles/teaching.css">
+ <link rel="stylesheet" href="styles/audio.css">
+ <link rel="stylesheet" href="styles/reading.css">
+</head>
+<body>
+ <!-- 閱讀練習與圖鑑可直向；只有動作對局顯示旋轉與暫停提示。 -->
+ <div id="arcadeRotate" class="rotate" role="status" hidden><span aria-hidden="true">↻</span><h1>橫過來，雙手一起玩</h1><p id="arcadeRotateMessage">轉成橫向，可保留完整場景與兩手按鍵。</p><button id="rotatePractice" type="button" hidden>改用不限時練習，直向閱讀</button><button id="rotateBack" type="button">返回遊戲清單</button></div>
+
+ <!-- 入口使用自然文件捲動；大卡與角色摘要不分攤固定螢幕高度。 -->
+ <main id="arcadeMenu" class="arcade-menu">
+  <aside class="arcade-sidebar" aria-label="學園導覽">
+   <a class="school-brand" href="./" title="返回試玩首頁"><span class="brand-mark" aria-hidden="true"><img src="assets/portraits/fish.png" alt="" width="48" height="48"></span><span>歡樂學園<small>一起玩，一起學</small></span></a>
+   <nav class="sidebar-links" aria-label="遊戲館選單">
+    <a class="sidebar-link is-current" href="#gameCards" aria-current="page" title="瀏覽全部小遊戲"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="5"/><path d="M7 12h4M9 10v4M16 11h.01M18 14h.01"/></svg><span>小遊戲樂園</span></a>
+    <button id="galleryButton" class="sidebar-link" title="查看角色的全身造型、方向與表情"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>角色與表情</span></button>
+   </nav>
+   <div data-reading-controls class="reading-page-tools" aria-label="學習設定"></div>
+  </aside>
+
+  <div class="arcade-main">
+   <section id="learningPendingNotice" class="learning-pending-notice" role="status" hidden><span id="learningPendingText"></span><button id="learningMenuRetry" type="button" title="重試保存仍留在本頁的學習紀錄" hidden>重試保存</button></section>
+   <header class="arcade-header">
+    <div><p class="section-eyebrow">歡樂學園・單人遊戲館</p><h1>小遊戲樂園<span class="heading-spark" aria-hidden="true">✦</span></h1><p class="header-description">先看看玩法，再用喜歡的節奏開始挑戰。</p></div>
+    <span class="lobby-badge">閱讀練習可直向・動作遊戲橫向玩</span>
+   </header>
+
+   <section class="lobby-layout" aria-label="選擇角色與小遊戲">
+    <!-- 選後的角色在首頁以完整身形展示，選角按鈕另開獨立視窗。 -->
+    <section class="character-stage" aria-labelledby="selectedCharacterName">
+     <div class="stage-heading"><span class="section-eyebrow">今天的主角</span><span class="player-badge">你</span></div>
+     <div class="character-stage-art"><span class="stage-orbit stage-orbit-one" aria-hidden="true"></span><span class="stage-orbit stage-orbit-two" aria-hidden="true"></span><span class="stage-platform" aria-hidden="true"></span><canvas id="selectedCharacterCanvas" width="360" height="420" aria-label="目前選擇角色的全身造型"></canvas></div>
+     <div class="character-stage-details"><h2 id="selectedCharacterName">元氣女孩</h2><p>準備好，換你登場！</p><button id="changeCharacter" class="change-character" title="開啟角色選擇視窗">更換角色 <span aria-hidden="true">↗</span></button></div>
+    </section>
+
+    <section class="game-library" aria-label="小遊戲清單">
+     <div class="library-toolbar"><div><h2>選一款，開始玩</h2><p id="gameCount" aria-live="polite">24 款小遊戲，等你挑戰</p></div><label class="game-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span class="sr-only">搜尋小遊戲</span><input id="gameSearch" type="search" placeholder="搜尋名稱或科目" autocomplete="off" spellcheck="false"></label></div>
+     <nav id="gameFilters" class="game-filters" aria-label="科目與玩法分類"></nav>
+     <div class="game-list-region"><section id="gameCards" class="game-cards" aria-label="小遊戲選單"></section><div id="emptyGames" class="empty-games" hidden><strong>還找不到這款小遊戲</strong><p>換個關鍵字，或試試其他分類。</p></div></div>
+    </section>
+   </section>
+   <footer class="arcade-footer"><span>選擇遊戲後，按「開始」才會進入遊玩。</span><span>鍵盤方向鍵＋Z／X／C／V 對應 A／B／X／Y</span></footer>
+  </div>
+ </main>
+
+ <!-- 原生dialog維持焦點與Escape操作；角色點選後即套用，不另加確認。 -->
+ <dialog id="characterDialog" class="character-dialog" aria-labelledby="characterDialogTitle"><header><div><p class="section-eyebrow">學園夥伴</p><h2 id="characterDialogTitle">今天想讓誰出場？</h2></div><button id="closeCharacters" class="dialog-close" title="關閉角色選擇" aria-label="關閉角色選擇">×</button></header><p class="dialog-description">選擇角色後，閱讀練習與動作遊戲都會使用同一位夥伴。</p><div id="arcadeCharacters" class="arcade-characters"></div></dialog>
+
+ <section id="arcadeGame" class="arcade-game" hidden>
+  <header class="game-toolbar"><button id="pauseGame" type="button" title="暫停目前遊戲" aria-label="暫停目前遊戲">Ⅱ</button><strong id="gameHeading"></strong><details id="gameTools" class="game-tools"><summary title="開啟遊戲選單與設定" aria-label="遊戲選單與設定">☰</summary><div class="game-tool-options"><button id="exitGame" type="button" title="離開目前練習，返回小遊戲選單">← 遊戲選單</button><button id="musicGame" type="button" title="切換背景音樂">音樂 開</button><div class="learning-game-info"><span id="gameMode">單人練習</span><span id="learningStatusLine" class="learning-status-line" hidden><span id="learningCurrentLearner"></span><span id="learningSaveStatus" role="status" aria-live="polite">正在準備紀錄</span></span></div><button id="learningRetry" type="button" title="重試保存尚未完成的學習紀錄" hidden>重試保存</button></div></details></header>
+  <!-- 背景延伸至整個可視區；同一份控制盤懸浮於安全區，玩法內容依呈現版面避讓。 -->
+  <div class="arena">
+   <canvas id="miniCanvas" aria-label="小遊戲共用場景"></canvas>
+   <!-- 練習題使用文字按鈕：先選、再確認，完成檢討後自行換題。 -->
+   <section id="quizPractice" class="quiz-practice" aria-label="單人科目練習" hidden>
+    <div class="practice-reader"><header class="practice-meta"><span id="practiceProgress">第 1 題</span><span id="practiceStatus" role="status">不計時，慢慢想再回答</span></header><div class="practice-content"><h2 id="practiceQuestion"></h2><div id="practiceOptions" class="practice-options" role="group" aria-label="回答選項"></div><div id="practiceFeedback" class="practice-feedback" role="status" aria-live="polite"></div></div><div class="practice-bottom"><button id="practiceSubmit" class="practice-next" title="確認目前選擇的答案">確認答案 <span aria-hidden="true">✓</span></button><button id="practiceNext" class="practice-next" title="閱讀檢討後前往下一題" hidden>下一題 <span aria-hidden="true">→</span></button></div></div>
+    <aside class="practice-character" aria-label="你的學園角色"><span class="practice-character-label">一起學習</span><canvas id="practiceAvatar" width="240" height="320" aria-label="練習角色全身造型"></canvas><span class="practice-character-floor" aria-hidden="true"></span></aside>
+   </section>
+   <div id="miniOverlay" class="mini-overlay"><div class="event-paper"><small id="miniEyebrow"></small><h2 id="miniTitle"></h2><p id="miniDescription"></p><details id="miniRulesDetails" hidden><summary>看完整玩法</summary><p id="miniRulesText"></p></details><fieldset id="learningIdentity" class="learning-identity" hidden><legend>這次的學習者</legend><label>孩子<select id="learningLearner" aria-label="選擇本次學習的孩子" disabled></select></label><p id="learningIdentityNote">正在準備本裝置紀錄…</p></fieldset><div id="quizModeOptions" class="quiz-mode-options" role="group" aria-label="選擇科目遊玩方式" hidden><button type="button" data-quiz-mode="practice" aria-pressed="true" title="不限時閱讀並逐題檢討"><strong>單人練習</strong><span>自己作答・不限時・逐題檢討</span></button><button type="button" data-quiz-mode="challenge" aria-pressed="false" title="和電腦同場進行限時搶答"><strong>搶答挑戰</strong><span>和電腦競賽・限時搶答</span></button></div><fieldset id="playSettings" class="play-settings"><legend>這次的挑戰設定</legend><label>電腦難度<select id="cpuDifficulty" title="選擇這次對戰的電腦難度"><option value="easy" selected>簡單</option><option value="normal">普通</option><option value="hard">困難</option></select></label><label>遊戲節奏<select id="gamePace" title="選擇這次對戰的遊戲節奏"><option value="gentle" selected>輕鬆</option><option value="standard">標準</option></select></label><p id="settingsSummary" role="status" aria-live="polite">簡單電腦・輕鬆節奏</p></fieldset><button id="miniGo" title="開始或重新遊玩目前小遊戲">開始遊戲</button><div id="miniReview" class="mini-review"></div></div></div>
+  </div>
+  <div id="miniControlBar" class="mini-control-bar"><div class="dpad"><button data-key="4" title="向左">←</button><div><button data-key="1" title="向上或跳躍">↑</button><button data-key="2" title="向下或加速落塊">↓</button></div><button data-key="8" title="向右">→</button></div><p id="controlHint"></p><div class="action-pad"><button data-key="128" title="Y，鍵盤V">Y</button><button data-key="64" title="X，鍵盤C">X</button><button data-key="32" title="B，鍵盤X">B</button><button data-key="16" title="A，鍵盤Z或空白鍵">A</button></div></div>
+ </section>
+
+ <section id="artGallery" class="art-gallery" hidden><header><button id="closeGallery" title="返回小遊戲選單">← 返回</button><div><p class="section-eyebrow">學園角色圖鑑</p><h2>角色、表情與上課教室</h2></div><span>看看夥伴的動作和表情</span></header><nav id="galleryTabs" aria-label="角色圖鑑選擇"></nav><div id="galleryBody"></div></section>
+ <script type="module" src="reading.js"></script>
+ <script type="module" src="arcade.js"></script>
+</body>
+</html>

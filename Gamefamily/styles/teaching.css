@@ -1,0 +1,14 @@
+/* 教學演出獨立成樣式模組，與遊戲操作區及正式課程清單分開維護。 */
+.art-gallery #galleryBody.teaching-preview { justify-items: stretch; gap: 14px; }
+.teaching-controls { width: min(1100px, 100%); margin: 0 auto; padding: 18px; border: 1px solid #d8e2dd; border-radius: 18px; background: #fffdf8; }
+.teaching-intro { margin: 0 0 14px; color: #476155; font-size: 1rem; line-height: 1.6; }
+.teaching-choices { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.teaching-choices label { display: grid; gap: 5px; color: #45554e; font-size: .95rem; }
+.teaching-choices select, .teaching-controls button { min-height: 44px; padding: 8px 14px; border: 1px solid #c6d5ca; border-radius: 10px; background: #fff; color: #334d42; font: inherit; font-size: .95rem; }
+.teaching-controls button { cursor: pointer; }
+.teaching-controls button[aria-pressed="true"] { border-color: #719888; background: #e6f0e9; color: #254d39; }
+.teaching-controls :is(button, select):focus-visible { outline: 3px solid #d3a94e; outline-offset: 3px; }
+.teaching-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.teaching-status { margin: 12px 0 0; color: #657269; font-size: .95rem; line-height: 1.6; overflow-wrap: anywhere; }
+.teaching-preview canvas { display: block; width: min(1100px, 100%); height: auto; margin: 0 auto 10px; border: 1px solid #d9d3c4; border-radius: 16px; }
+@media (max-height: 480px) { .teaching-controls { padding: 12px; } .teaching-intro { margin-bottom: 8px; } .teaching-actions { margin-top: 10px; } }

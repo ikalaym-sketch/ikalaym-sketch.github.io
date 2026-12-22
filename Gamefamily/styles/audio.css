@@ -1,0 +1,29 @@
+/* 共用音訊設定採獨立命名空間；48px 點擊區支援手機，內容依視窗自然捲動。 */
+.audio-settings { color: #24425f; container:audio-controls / inline-size; font: .95rem/1.6 "Noto Sans TC",system-ui,sans-serif; min-width: 0; }
+.audio-settings h3 { font-size: 1.1rem; margin: 18px 0 8px; }
+.audio-settings-note,.audio-settings-status { margin: 8px 0 14px; color: #5d7183; font-size: .9rem; }
+.audio-settings label { display: flex; align-items: center; gap: 12px; margin: 0; min-height: 48px; color: inherit; }
+.audio-settings .audio-setting-check { font-weight: 700; cursor: pointer; }
+.audio-settings input[type="checkbox"] { width: 23px; height: 23px; accent-color: #477c70; margin: 0; flex: 0 0 auto; }
+.audio-settings .audio-setting-volume { display: grid; grid-template-columns: minmax(0,1fr) minmax(80px,1.4fr) 4ch; gap: 10px; font-size: .9rem; padding-bottom: 7px; border-bottom: 1px solid #e4eceb; }
+.audio-settings input[type="range"] { width: 100%; min-height: 48px; padding: 0; accent-color: #477c70; cursor: pointer; }
+.audio-settings output { color: #55727b; font-variant-numeric: tabular-nums; text-align: right; }
+.audio-settings .audio-setting-select { display: grid; grid-template-columns: minmax(0,5rem) minmax(0,1fr); gap: 12px; margin: 8px 0; }
+.audio-settings select { width: 100%; min-width: 0; min-height: 48px; padding: 9px; border: 1px solid #cbd9df; border-radius: 10px; color: #24425f; background: #fff; font: inherit; }
+.audio-settings-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.audio-settings-actions button,.audio-settings-credits { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; border: 1px solid #cbd9df; border-radius: 12px; background: #f3f8f5; color: #305d53; font: inherit; font-weight: 700; cursor: pointer; }
+.audio-settings-credits { background: transparent; font-size: .9rem; text-decoration: underline; padding-inline: 0; border: 0; }
+.audio-settings :focus-visible,.audio-settings-dialog :focus-visible { outline: 3px solid #709bba; outline-offset: 3px; }
+.audio-settings-dialog { width: min(520px,calc(100vw - 28px)); max-height: calc(100svh - 28px); overflow-y: auto; box-sizing: border-box; padding: 22px; border: 1px solid #d1dfe1; border-radius: 20px; color: #24425f; background: #fffefa; }
+.audio-settings-dialog::backdrop { background: #15334280; }
+.audio-settings-dialog > header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.audio-settings-dialog h2 { margin: 0; font-size: 1.2rem; }
+.audio-settings-dialog > header button { min-width: 48px; min-height: 48px; border: 1px solid #cad8dc; border-radius: 12px; background: #fff; color: #24425f; font-size: 1.2rem; cursor: pointer; }
+.audio-settings-launch { min-height: 48px; padding: 10px 15px; border: 1px solid #cad8dc; border-radius: 13px; background: #fff; color: #365371; font: inherit; font-weight: 700; cursor: pointer; }
+/* 以設定本身可用空間退讓；大字不保留固定窄標籤欄。 */
+@container audio-controls (max-width:24rem) {
+ .audio-settings .audio-setting-volume { grid-template-columns:minmax(0,1fr) 4ch; gap:6px 10px; }
+ .audio-settings .audio-setting-volume input { grid-column:1 / -1; grid-row:2; }
+ .audio-settings .audio-setting-volume output { grid-column:2; grid-row:1; }
+ .audio-settings .audio-setting-select { grid-template-columns:minmax(0,1fr); gap:4px; }
+}
